@@ -1,0 +1,35 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+function isLoggedIn() {
+    return isset($_SESSION['user_id']);
+}
+
+function isAdmin() {
+    return isLoggedIn() && $_SESSION['role'] === 'admin';
+}
+
+function requireLogin() {
+    if (!isLoggedIn()) {
+        header('Location: login.php');
+        exit;
+    }
+}
+
+function requireAdmin() {
+    if (!isAdmin()) {
+        header('Location: ../login.php');
+        exit;
+    }
+}
+
+function currentUserId() {
+    return $_SESSION['user_id'] ?? null;
+}
+
+// simple helper to escape output
+function h($str) {
+    return htmlspecialchars($str ?? '', ENT_QUOTES, 'UTF-8');
+}
